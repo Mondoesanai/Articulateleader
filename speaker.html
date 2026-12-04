@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coach Mondoe Davis | Speaker &amp; Podcast Guest | The Articulate Leader</title>
+<meta name="description" content="Coach Mondoe Davis, former New York Jets player and creator of The Articulate Leader, coaches leaders to speak with clarity and composure under pressure. Topics, sample interview questions, formats and booking.">
+<link rel="canonical" href="https://www.articulateleader.com/speaker">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="The Articulate Leader">
+<meta property="og:title" content="Coach Mondoe Davis: Speaker &amp; Podcast Guest">
+<meta property="og:description" content="Former New York Jets player. Coaches leaders to speak with clarity and composure under pressure. Topics, sample questions and booking.">
+<meta property="og:url" content="https://www.articulateleader.com/speaker">
+<meta property="og:image" content="https://www.articulateleader.com/images/og-speaker.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coach Mondoe Davis on stage with a headset microphone">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,500;1,800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" type="image/webp" href="images/speaker-stage.webp">
+<script>document.documentElement.classList.add('js');</script>
+
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   COACH MONDOE DAVIS — speaker / podcast guest one-sheet  (/speaker)
+   Same system as index.html: black + logo green #4DBC79, Montserrat.
+   Mobile-first: base styles are the phone layout; min-width queries
+   widen it. Booking email lives in ONE constant at the bottom.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root{
+  --bg:#000; --bg-1:#040A05; --bg-2:#06110A;
+  --line:rgba(77,188,121,.30); --line-2:rgba(233,242,231,.10);
+  --green:#4DBC79; --green-d:#3E9E66; --green-deep:#0A7A38;
+  --tx:#EAF3E8; --tx-lo:rgba(234,243,232,.72); --tx-dim:rgba(234,243,232,.56);
+  --paper:#F3F6F1; --ink-tx:#0E1A12; --ink-lo:rgba(14,26,18,.76); --ink-line:rgba(14,26,18,.12); --green-ink:#0B8A3C;
+  --shadow:0 2px 8px rgba(0,0,0,.7),0 34px 80px -22px rgba(0,0,0,.9),0 0 0 1px var(--line),0 0 70px -20px rgba(77,188,121,.26);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --pad-x:20px;
+  --col:1120px;
+  --sec-y:64px;
+}
+@media (min-width:620px){ :root{ --pad-x:clamp(24px,5vw,64px); --sec-y:clamp(72px,9vh,112px); } }
+
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; overflow-x:clip; }
+body{
+  font-family:'Montserrat',system-ui,sans-serif; font-weight:500;
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(15,174,75,.09), transparent 60%),
+    radial-gradient(80% 50% at 100% 100%, rgba(10,122,56,.09), transparent 65%),
+    var(--bg);
+  background-attachment:fixed;
+  color:var(--tx); line-height:1.65; overflow-x:clip;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+img{ display:block; max-width:100%; height:auto; }
+a{ color:inherit; }
+ol,ul{ list-style:none; }
+::selection{ background:rgba(77,188,121,.28); color:#fff; }
+.light ::selection{ color:var(--ink-tx); }
+
+/* ambient (same devices as the home page, at half strength) */
+.fx{ position:fixed; inset:0; pointer-events:none; }
+.fx.grain{ z-index:940; mix-blend-mode:overlay; opacity:.22;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E"); }
+.fx.glow{ z-index:0; background:
+  radial-gradient(55% 40% at 50% -8%, rgba(77,188,121,.08), transparent 70%),
+  radial-gradient(50% 40% at 2% 24%, rgba(15,174,75,.10), transparent 70%); }
+
+/* type */
+h1,h2,h3{ font-weight:800; letter-spacing:-.03em; line-height:1.05; }
+.h-sec{ font-size:clamp(28px,5vw,52px); line-height:1.06; letter-spacing:-.03em; }
+.grn{ color:var(--green); }
+.grn-i{ color:var(--green); font-style:italic; }
+.eyebrow{ display:inline-flex; align-items:center; gap:10px; font-weight:800; text-transform:uppercase; letter-spacing:.14em; color:var(--green); font-size:12px; }
+.eyebrow::before{ content:''; width:22px; height:2px; background:var(--green); flex-shrink:0; }
+.light .eyebrow{ color:var(--ink-tx); }
+.light .eyebrow::before{ background:var(--green-ink); }
+.light .grn-i{ color:var(--green-ink); }
+
+/* layout */
+main{ position:relative; z-index:3; }
+.sec{ padding:var(--sec-y) var(--pad-x); position:relative; }
+.wrap{ max-width:var(--col); margin:0 auto; }
+.sec-head{ max-width:760px; }
+.sec-head .h-sec{ margin-top:14px; }
+.sec.alt{ background:linear-gradient(180deg, rgba(6,17,10,.5), rgba(15,174,75,.05) 50%, rgba(6,17,10,.5)), var(--bg-1);
+  border-top:1px solid var(--line-2); border-bottom:1px solid var(--line-2); }
+.sec.light{ color:var(--ink-tx);
+  background:
+    radial-gradient(70% 55% at 50% 0%, rgba(77,188,121,.10), transparent 70%),
+    var(--paper);
+  box-shadow:inset 0 44px 64px -44px rgba(0,0,0,.38), inset 0 -44px 64px -44px rgba(0,0,0,.38); }
+
+/* reveal: only hidden once JS is confirmed running */
+.js .rv{ opacity:0; transform:translateY(22px); transition:opacity .7s var(--ease), transform .8s var(--spring); }
+.js .rv.in, .js .rv:focus, .js .rv:focus-within{ opacity:1; transform:none; }
+.js .rv.d1{ transition-delay:.08s; } .js .rv.d2{ transition-delay:.16s; }
+
+/* buttons */
+.cta{ display:inline-flex; align-items:center; justify-content:center; gap:.5em;
+  background:var(--green); color:#000; font-family:inherit; font-weight:800; text-transform:uppercase; letter-spacing:.04em; font-size:15px;
+  min-height:58px; padding:0 26px; border-radius:4px; border:none; text-decoration:none; cursor:pointer;
+  box-shadow:0 14px 34px -10px rgba(77,188,121,.5),0 0 0 1px rgba(77,188,121,.6);
+  transition:transform .35s var(--spring), box-shadow .3s var(--ease); }
+.cta b{ display:inline-block; transition:transform .35s var(--spring); }
+.cta:hover{ transform:translateY(-3px); box-shadow:0 22px 46px -12px rgba(77,188,121,.62),0 0 0 1px rgba(77,188,121,.85); }
+.cta:hover b{ transform:translateX(4px); }
+.cta:active{ transform:translateY(0) scale(.98); }
+.cta:focus-visible{ outline:3px solid #fff; outline-offset:3px; }
+.ghost{ display:inline-flex; align-items:center; justify-content:center; gap:.5em;
+  color:var(--tx); font-weight:800; text-transform:uppercase; letter-spacing:.06em; font-size:13px; text-decoration:none;
+  min-height:58px; padding:0 24px; border-radius:4px; border:1px solid rgba(234,243,232,.28);
+  transition:transform .35s var(--spring), border-color .25s var(--ease), color .25s var(--ease); }
+.ghost:hover{ border-color:var(--green); color:var(--green); transform:translateY(-2px); }
+.ghost:active{ transform:translateY(0) scale(.98); }
+.ghost:focus-visible{ outline:2px solid var(--green); outline-offset:3px; }
+
+/* ── TOP ───────────────────────────────────────────────────── */
+/* no z-index here: a stacking context would stop the logo's mix-blend-mode reaching the page and show its black box */
+.top{ display:flex; align-items:center; justify-content:space-between; gap:16px; position:relative; padding:16px var(--pad-x); border-bottom:1px solid var(--line-2); }
+.brand{ display:flex; align-items:center; gap:12px; text-decoration:none; border-radius:3px; }
+.brand img{ width:auto; height:36px; mix-blend-mode:screen; }
+.brand span{ display:none; font-weight:800; font-size:19px; color:var(--tx); letter-spacing:-.01em; }
+.brand span b{ color:var(--green); }
+.brand:hover span{ color:#fff; }
+.brand:focus-visible{ outline:2px solid var(--green); outline-offset:4px; }
+.brand:active{ opacity:.8; }
+.nav-cta{ display:inline-flex; align-items:center; gap:6px; background:var(--green); color:#000; font-weight:800; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; text-decoration:none;
+  padding:11px 15px; border-radius:3px; white-space:nowrap; flex-shrink:0;
+  box-shadow:0 8px 22px -8px rgba(77,188,121,.55); transition:transform .3s var(--spring), box-shadow .25s var(--ease); }
+.nav-cta .more{ display:none; }
+.nav-cta:hover{ transform:translateY(-2px); box-shadow:0 12px 30px -8px rgba(77,188,121,.7); }
+.nav-cta:active{ transform:translateY(0) scale(.98); }
+.nav-cta:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+@media (min-width:620px){
+  .brand img{ height:48px; }
+  .brand span{ display:inline; }
+  .nav-cta .more{ display:inline; }
+}
+
+/* ── HERO ──────────────────────────────────────────────────── */
+.hero{ padding:28px var(--pad-x) var(--sec-y); }
+.hero-grid{ display:grid; gap:28px; }
+.hero-photo{ order:-1; position:relative; width:100%; max-width:340px; margin:0 auto; }
+.frame{ position:relative; overflow:hidden; border:1px solid rgba(77,188,121,.45); box-shadow:var(--shadow); background:#050805; }
+.frame img{ width:100%; height:100%; object-fit:cover; }
+.frame::after{ content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(77,188,121,.08),transparent 36%,transparent 62%,rgba(0,0,0,.45)); }
+.hero-photo .frame{ aspect-ratio:1/1; }
+.hero-photo img{ object-position:40% 12%; }
+.cnr{ position:absolute; width:22px; height:22px; border:2px solid var(--green); z-index:3; pointer-events:none; }
+.c1{ top:-5px; left:-5px; border-right:0; border-bottom:0; }
+.c2{ bottom:-5px; right:-5px; border-left:0; border-top:0; }
+
+.hero-copy{ text-align:left; }
+.hero-copy h1{ margin-top:14px; font-size:clamp(44px,11.5vw,96px); line-height:.94; letter-spacing:-.045em; }
+.hero-copy h1 .pre{ display:block; font-size:.42em; letter-spacing:-.02em; color:var(--green); font-style:italic; margin-bottom:.12em; }
+.pos{ margin-top:18px; font-weight:700; font-size:clamp(19px,2.4vw,26px); line-height:1.3; letter-spacing:-.015em; max-width:28ch; }
+.pos em{ font-style:italic; color:var(--green); }
+.hero-actions{ display:grid; gap:12px; margin-top:26px; }
+.glance{ display:grid; grid-template-columns:1fr 1fr; margin-top:30px; border-top:1px solid var(--line-2); }
+.glance div{ padding:14px 12px 14px 0; border-bottom:1px solid var(--line-2); }
+.glance div:nth-child(odd){ border-right:1px solid var(--line-2); }
+.glance div:nth-child(even){ padding-left:14px; }
+.glance dt{ font-weight:800; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--tx-dim); }
+.glance dd{ margin-top:4px; font-weight:700; font-size:14.5px; line-height:1.35; color:var(--tx); }
+
+@media (min-width:560px){
+  .hero-actions{ display:flex; flex-wrap:wrap; align-items:center; gap:14px; }
+}
+@media (min-width:900px){
+  .hero{ padding-top:clamp(40px,6vh,72px); }
+  .hero-grid{ grid-template-columns:1.1fr .9fr; gap:clamp(36px,5vw,72px); align-items:center; }
+  .hero-photo{ order:0; max-width:460px; margin:0 0 0 auto; }
+  .hero-photo .frame{ aspect-ratio:4/5; }
+  .hero-photo img{ object-position:40% 30%; }
+  .glance{ grid-template-columns:repeat(4,1fr); max-width:640px; }
+  .glance div{ border-right:1px solid var(--line-2); padding:14px 14px 14px 0; }
+  .glance div + div{ padding-left:14px; }
+  .glance div:last-child{ border-right:none; }
+}
+
+/* ── BIO (light) ───────────────────────────────────────────── */
+.bio-grid{ display:grid; gap:30px; align-items:center; }
+.bio-photo{ width:100%; max-width:240px; }
+.bio-photo .frame{ aspect-ratio:4/5; border-color:rgba(11,138,60,.35); box-shadow:0 2px 6px rgba(14,26,18,.12),0 30px 60px -26px rgba(14,26,18,.45); }
+.bio-photo img{ object-position:50% 30%; }
+.bio-body .h-sec{ margin-top:14px; }
+.bio-text{ margin-top:18px; font-size:clamp(16px,1.35vw,18.5px); line-height:1.75; color:var(--ink-lo); max-width:60ch; }
+.bio-text strong{ color:var(--ink-tx); font-weight:700; }
+@media (min-width:760px){
+  .bio-grid{ grid-template-columns:minmax(220px,.42fr) 1fr; gap:clamp(36px,6vw,80px); }
+  .bio-photo{ max-width:400px; }
+}
+
+/* ── TOPICS ────────────────────────────────────────────────── */
+.topics{ margin-top:40px; border-top:1px solid var(--line-2); counter-reset:t; }
+.topic{ display:grid; grid-template-columns:44px 1fr; gap:4px 16px; padding:24px 0; border-bottom:1px solid var(--line-2); }
+.topic .tn{ grid-row:span 2; font-weight:800; font-size:15px; letter-spacing:.06em; color:var(--green); padding-top:5px; }
+.topic h3{ font-size:clamp(20px,2.6vw,30px); line-height:1.15; letter-spacing:-.025em; }
+.topic p{ margin-top:6px; font-size:clamp(15px,1.2vw,17px); color:var(--tx-lo); max-width:58ch; }
+@media (min-width:900px){
+  .topic{ grid-template-columns:72px minmax(0,1.05fr) minmax(0,1fr); gap:0 40px; align-items:baseline; padding:30px 0; }
+  .topic .tn{ grid-row:auto; font-size:16px; padding-top:0; }
+  .topic p{ margin-top:0; }
+}
+
+/* ── QUESTIONS (light) ─────────────────────────────────────── */
+.qs{ margin-top:36px; counter-reset:q; display:grid; gap:0; }
+.qs li{ counter-increment:q; position:relative; padding:18px 0 18px 46px; border-bottom:1px solid var(--ink-line); font-weight:600; font-size:clamp(16px,1.35vw,18px); line-height:1.5; color:var(--ink-tx); }
+.qs li:first-child{ border-top:1px solid var(--ink-line); }
+.qs li::before{ content:counter(q,decimal-leading-zero); position:absolute; left:0; top:19px; font-weight:800; font-size:14px; letter-spacing:.06em; color:var(--green-deep); /* 5.0:1 on paper; --green-ink is 4.1:1 */ }
+@media (min-width:900px){
+  .qs{ grid-template-columns:1fr 1fr; column-gap:56px; grid-auto-flow:column; grid-template-rows:repeat(4,auto); }
+  .qs li:nth-child(5){ border-top:1px solid var(--ink-line); }
+}
+
+/* ── FORMATS ───────────────────────────────────────────────── */
+.band{ margin-top:36px; }
+.band .frame{ aspect-ratio:16/9; }
+.band img{ object-position:50% 50%; filter:grayscale(.5) contrast(1.06); }
+.band .frame::after{ background:linear-gradient(180deg,rgba(0,0,0,.15),transparent 40%,rgba(0,0,0,.55)); }
+.formats{ display:grid; margin-top:34px; border-top:1px solid var(--line-2); }
+.fmt{ padding:22px 0; border-bottom:1px solid var(--line-2); }
+.fmt .meta{ display:inline-block; font-weight:800; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--green); }
+.fmt h3{ margin-top:6px; font-size:clamp(21px,2.3vw,28px); letter-spacing:-.025em; }
+.fmt p{ margin-top:8px; font-size:clamp(15px,1.15vw,16.5px); color:var(--tx-lo); max-width:46ch; }
+@media (min-width:900px){
+  .formats{ grid-template-columns:repeat(3,1fr); border-top:none; }
+  .fmt{ padding:6px 28px 6px 0; border-bottom:none; border-left:2px solid var(--line); padding-left:24px; }
+}
+
+/* ── LINKS ─────────────────────────────────────────────────── */
+.links{ margin-top:34px; border-top:1px solid var(--line-2); }
+.lk{ display:grid; grid-template-columns:1fr auto; align-items:center; gap:16px; padding:24px 4px; border-bottom:1px solid var(--line-2); text-decoration:none; border-radius:2px;
+  transition:background-color .25s var(--ease); }
+.lk .k{ font-weight:800; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--green); }
+.lk h3{ margin-top:6px; font-size:clamp(21px,3vw,34px); letter-spacing:-.03em; }
+.lk p{ margin-top:6px; font-size:clamp(14.5px,1.15vw,16.5px); color:var(--tx-lo); max-width:56ch; }
+.lk .url{ display:block; margin-top:8px; font-weight:700; font-size:13px; color:var(--tx-dim); overflow-wrap:anywhere; }
+.lk .arr{ width:48px; height:48px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; color:var(--green); font-size:20px; font-weight:800;
+  transition:transform .4s var(--spring), background-color .25s var(--ease), color .25s var(--ease); }
+.lk:hover{ background-color:rgba(77,188,121,.05); }
+.lk:hover .arr{ transform:translateX(6px); background-color:var(--green); color:#000; }
+.lk:active .arr{ transform:translateX(2px) scale(.94); }
+.lk:focus-visible{ outline:2px solid var(--green); outline-offset:4px; }
+
+/* ── BOOK ──────────────────────────────────────────────────── */
+.book{ text-align:center; }
+.book .eyebrow{ justify-content:center; }
+.book .eyebrow::after{ content:''; width:22px; height:2px; background:var(--green); }
+.book h2{ margin-top:16px; font-size:clamp(40px,9vw,92px); line-height:.95; letter-spacing:-.045em; }
+.book-line{ margin:22px auto 0; max-width:34ch; font-weight:700; font-size:clamp(18px,2.2vw,24px); line-height:1.4; letter-spacing:-.01em; color:var(--tx); }
+.book-mail{ margin-top:28px; }
+.book-mail .addr{ display:block; margin-top:14px; font-weight:700; font-size:14px; color:var(--tx-lo); }
+
+/* ── FOOTER ────────────────────────────────────────────────── */
+footer{ background:#000; padding:40px var(--pad-x); border-top:1px solid var(--line-2); position:relative; z-index:3; text-align:center; }
+.foot-co{ display:inline-flex; align-items:center; gap:12px; margin-bottom:14px; }
+.foot-co img{ width:52px; height:auto; mix-blend-mode:screen; }
+.foot-co span{ font-weight:800; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--tx-dim); text-align:left; line-height:1.5; }
+.foot-brand{ font-weight:800; font-size:15px; color:var(--tx-lo); }
+.foot-brand b{ color:var(--green); }
+.foot-links{ display:flex; flex-wrap:wrap; gap:10px 22px; justify-content:center; margin-top:14px; }
+.foot-links a{ font-weight:800; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--tx-lo); text-decoration:none; border-radius:2px; transition:color .25s var(--ease); }
+.foot-links a:hover{ color:var(--green); }
+.foot-links a:active{ opacity:.7; }
+.foot-links a:focus-visible{ outline:2px solid var(--green); outline-offset:4px; }
+.foot-copy{ margin-top:16px; font-size:12px; color:var(--tx-dim); }
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
+  .js .rv{ opacity:1; transform:none; }
+  html{ scroll-behavior:auto; }
+}
+</style>
+</head>
+<body>
+
+<div class="fx glow" aria-hidden="true"></div>
+<div class="fx grain" aria-hidden="true"></div>
+
+<header class="top">
+  <a href="/" class="brand" aria-label="The Articulate Leader home">
+    <img src="images/articulate-leader-logo-240.png" width="240" height="208" alt="">
+    <span>The Articulate <b>Leader</b>&trade;</span>
+  </a>
+  <a href="#book" class="nav-cta">Book<span class="more">Coach Mondoe</span><b aria-hidden="true">&rarr;</b></a>
+</header>
+
+<main>
+
+<!-- ═══ 1. NAME, POSITIONING, PHOTO ═════════════════════════ -->
+<section class="hero" aria-labelledby="name">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Speaker &middot; Podcast Guest</span>
+      <h1 id="name"><span class="pre">Coach</span> Mondoe Davis</h1>
+      <p class="pos">Coaches leaders to speak with <em>clarity and composure</em> under pressure.</p>
+      <div class="hero-actions">
+        <a href="#book" class="cta">Book Coach Mondoe <b aria-hidden="true">&rarr;</b></a>
+        <a href="https://www.youtube.com/@inspiredlifecompany" class="ghost" target="_blank" rel="noopener">Watch on YouTube</a>
+      </div>
+      <dl class="glance">
+        <div><dt>Played for</dt><dd>New York Jets</dd></div>
+        <div><dt>Created</dt><dd>The Articulate Leader</dd></div>
+        <div><dt>Family</dt><dd>Husband, father of 11</dd></div>
+        <div><dt>Based in</dt><dd>Corinth, Texas (DFW)</dd></div>
+      </dl>
+    </div>
+    <div class="hero-photo">
+      <div class="frame">
+        <picture>
+          <source type="image/webp" srcset="images/speaker-stage.webp">
+          <img src="images/speaker-stage.jpg" width="615" height="764" fetchpriority="high" alt="Coach Mondoe Davis smiling on stage with a headset microphone">
+        </picture>
+      </div>
+      <span class="cnr c1" aria-hidden="true"></span><span class="cnr c2" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 2. BIO ═════════════════════════════════════════════ -->
+<section class="sec light" aria-labelledby="bio-h">
+  <div class="wrap bio-grid">
+    <div class="bio-photo rv">
+      <div class="frame">
+        <picture>
+          <source type="image/webp" srcset="images/speaker-portrait.webp">
+          <img src="images/speaker-portrait.jpg" width="719" height="899" loading="lazy" decoding="async" alt="Portrait of Coach Mondoe Davis">
+        </picture>
+      </div>
+    </div>
+    <div class="bio-body rv d1">
+      <span class="eyebrow">Bio</span>
+      <h2 class="h-sec" id="bio-h">About Coach Mondoe</h2>
+      <p class="bio-text"><strong>Coach Mondoe Davis</strong> is a former New York Jets player who now coaches leaders to speak with clarity and composure under pressure. He is the creator of <strong>The Articulate Leader</strong>, a course for leaders who want to stay clear when it counts: the tense meeting, the question nobody saw coming, the hard conversation. On his YouTube channel he breaks down how Denzel Washington, Admiral McRaven, Coach Carter and Steve Jobs handle pressure, and what any leader can take from them. He is a man of faith, a husband and the father of 11. He lives in Corinth, Texas, in the Dallas&ndash;Fort Worth area.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 3. TOPICS ══════════════════════════════════════════ -->
+<section class="sec" aria-labelledby="topics-h">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Talk &amp; Interview Topics</span>
+      <h2 class="h-sec" id="topics-h">Four conversations. One theme: <span class="grn-i">composure under pressure.</span></h2>
+    </div>
+    <ol class="topics">
+      <li class="topic rv">
+        <span class="tn" aria-hidden="true">01</span>
+        <h3>Handling disrespect without losing the room</h3>
+        <p>How to answer an interruption, a challenge or a cheap shot so the room ends up trusting you more, not less.</p>
+      </li>
+      <li class="topic rv">
+        <span class="tn" aria-hidden="true">02</span>
+        <h3>The pause: think before you speak</h3>
+        <p>What to do in the second you&rsquo;re put on the spot, so your first words come out clear instead of rushed.</p>
+      </li>
+      <li class="topic rv">
+        <span class="tn" aria-hidden="true">03</span>
+        <h3>Say the point in one minute</h3>
+        <p>A simple way to get to the point fast, in a meeting, an interview or a hard conversation, so people remember it.</p>
+      </li>
+      <li class="topic rv">
+        <span class="tn" aria-hidden="true">04</span>
+        <h3>Leading at home: words that build</h3>
+        <p>A father of 11 on the words that build a family, and the ones that quietly tear it down.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══ 4. SAMPLE QUESTIONS ════════════════════════════════ -->
+<section class="sec light" aria-labelledby="qs-h">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">For Hosts</span>
+      <h2 class="h-sec" id="qs-h">Eight questions to ask&nbsp;him</h2>
+    </div>
+    <ol class="qs rv d1">
+      <li>What did playing for the New York Jets teach you about staying composed under pressure?</li>
+      <li>Someone disrespects you in front of your team. What do you do in the next ten seconds?</li>
+      <li>Why do smart people ramble when they&rsquo;re put on the spot, and what does a pause change?</li>
+      <li>How do you say your point in one minute or less?</li>
+      <li>You&rsquo;ve broken down Denzel Washington, Admiral McRaven, Coach Carter and Steve Jobs. What do they all do under pressure that most leaders don&rsquo;t?</li>
+      <li>How does a leader hold the standard without yelling?</li>
+      <li>You&rsquo;re a father of 11. What have you learned at home about words that build up and words that tear down?</li>
+      <li>How does your faith shape the way you lead and the way you speak?</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══ 5. FORMATS ═════════════════════════════════════════ -->
+<section class="sec" aria-labelledby="fmt-h">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Formats</span>
+      <h2 class="h-sec" id="fmt-h">Three ways to bring him&nbsp;in</h2>
+    </div>
+    <div class="band rv d1">
+      <div class="frame">
+        <picture>
+          <source type="image/webp" srcset="images/speaker-keynote-900.webp 900w, images/speaker-keynote.webp 1600w" sizes="(min-width:1180px) 1120px, 100vw">
+          <img src="images/speaker-keynote.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Coach Mondoe Davis teaching on stage at a whiteboard">
+        </picture>
+      </div>
+    </div>
+    <div class="formats">
+      <div class="fmt rv">
+        <span class="meta">Conversation</span>
+        <h3>Podcast interview</h3>
+        <p>A straight-talking conversation on any topic above, with stories and steps your listeners can use the same day.</p>
+      </div>
+      <div class="fmt rv d1">
+        <span class="meta">20&ndash;45 minutes</span>
+        <h3>Keynote</h3>
+        <p>One clear message for your conference, church or company event: how to stay composed and be heard when the pressure is on.</p>
+      </div>
+      <div class="fmt rv d2">
+        <span class="meta">Hands-on</span>
+        <h3>Team workshop</h3>
+        <p>Your team practices the pause and the one-minute point together, and leaves with a shared way to speak under pressure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 6. LINKS ═══════════════════════════════════════════ -->
+<section class="sec alt" aria-labelledby="links-h">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">See Him In Action</span>
+      <h2 class="h-sec" id="links-h">Watch before you book</h2>
+    </div>
+    <div class="links">
+      <a class="lk rv" href="https://www.youtube.com/@inspiredlifecompany" target="_blank" rel="noopener">
+        <div>
+          <span class="k">YouTube channel</span>
+          <h3>His pressure breakdowns</h3>
+          <p>How Denzel Washington, Admiral McRaven, Coach Carter and Steve Jobs handle pressure, and what leaders can take from it.</p>
+          <span class="url">youtube.com/@inspiredlifecompany</span>
+        </div>
+        <span class="arr" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="lk rv d1" href="/">
+        <div>
+          <span class="k">Free training</span>
+          <h3>The 3 Shifts That Make a Room Go Quiet When You Speak</h3>
+          <p>Coach Mondoe&rsquo;s free training from The Articulate Leader.</p>
+          <span class="url">articulateleader.com</span>
+        </div>
+        <span class="arr" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 7. CONTACT ═════════════════════════════════════════ -->
+<section class="sec book" id="book" aria-labelledby="book-h">
+  <div class="wrap">
+    <span class="eyebrow rv">Booking</span>
+    <h2 class="rv d1" id="book-h">Book Coach <span class="grn">Mondoe</span></h2>
+    <div id="bookContact" class="rv d2">
+      <p class="book-line">To book Coach Mondoe, reply to the email you received from us.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot-co"><img src="images/inspired-life-co-logo.png" width="400" height="403" alt=""><span>An Inspired Life Co.<br>Program</span></div>
+  <p class="foot-brand">The Articulate <b>Leader</b>&trade;</p>
+  <div class="foot-links">
+    <a href="/">Free Training</a>
+    <a href="https://www.youtube.com/@inspiredlifecompany" target="_blank" rel="noopener">YouTube</a>
+  </div>
+  <p class="foot-copy">&copy; 2026 Inspired Life Co. &middot; All Rights Reserved &middot; The Articulate Leader&trade;</p>
+</footer>
+
+<script>
+/* ═══ BOOKING CONFIG — the ONLY place the booking email lives ═══
+   Empty  -> the page says "To book Coach Mondoe, reply to the email you received from us."
+   Set it -> the page shows a mailto button and the address instead.
+   Example: const BOOKING_EMAIL = 'booking@articulateleader.com';
+   ═══════════════════════════════════════════════════════════════ */
+const BOOKING_EMAIL = '';
+
+(function bookingContact(){
+  const email = String(BOOKING_EMAIL || '').trim();
+  if (!/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(email)) return;   // keep the reply-to-us line
+  const box = document.getElementById('bookContact');
+  if (!box) return;
+  const line = document.createElement('p');
+  line.className = 'book-line';
+  line.textContent = 'Tell us your show or event, the date and the format, and we’ll get back to you.';
+  const wrap = document.createElement('div');
+  wrap.className = 'book-mail';
+  const a = document.createElement('a');
+  a.className = 'cta';
+  a.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Booking Coach Mondoe Davis');
+  a.textContent = 'Email to book ';
+  const arrow = document.createElement('b'); arrow.setAttribute('aria-hidden', 'true'); arrow.textContent = '→';
+  a.appendChild(arrow);
+  const addr = document.createElement('span');
+  addr.className = 'addr';
+  addr.textContent = email;
+  wrap.append(a, addr);
+  box.replaceChildren(line, wrap);
+})();
+
+/* reveal on scroll (content is visible without JS; see .js .rv) */
+(function reveal(){
+  const els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver((es) => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  els.forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
