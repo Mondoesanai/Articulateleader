@@ -140,6 +140,7 @@ button{ background:none; border:0; cursor:pointer; }
 .btn-glass{ color:var(--tx); background:var(--glass); border:1px solid var(--line-2);
   -webkit-backdrop-filter:blur(14px) saturate(150%); backdrop-filter:blur(14px) saturate(150%); box-shadow:var(--glass-edge), var(--lift-1); }
 .btn-glass::after{ box-shadow:0 0 0 1px rgba(77,188,121,.7), 0 14px 34px -14px rgba(77,188,121,.5); }
+.btn.btn-wrap{ white-space:normal; text-align:center; line-height:1.35; padding-top:12px; padding-bottom:12px; }
 .btn-ink{ color:var(--ink); border:1.5px solid rgba(13,23,17,.28); background:rgba(255,255,255,.6); }
 .btn-ink::after{ box-shadow:0 0 0 1.5px var(--green-ink); }
 .btn-ink:focus-visible{ outline-color:var(--green-ink); }
@@ -770,6 +771,7 @@ input[type="date"].inp{ color-scheme:dark; }
         <details><summary>What does it cost?<i aria-hidden="true"></i></summary><div class="ans">It depends on the format, the date and any travel. Put a budget in the form, even a rough range, and we&rsquo;ll reply with options that fit it.</div></details>
         <details><summary>Where is he based?<i aria-hidden="true"></i></summary><div class="ans">The Dallas&ndash;Fort Worth area of Texas. For events outside the area, travel is part of the quote.</div></details>
         <details><summary>What A/V does he need?<i aria-hidden="true"></i></summary><div class="ans">A wireless mic, and a screen if you&rsquo;d like slides or video. We confirm the A/V and run-of-show with your team before the day.</div></details>
+        <details><summary>Who will I be talking to?<i aria-hidden="true"></i></summary><div class="ans">Coach Mondoe&rsquo;s booking team. They handle his dates, details and logistics, and they&rsquo;re the people who reply to your inquiry.</div></details>
         <details><summary>What do you need from us to hold a date?<i aria-hidden="true"></i></summary><div class="ans">Your date, the location (or virtual), roughly how many people, and what you want them to leave with. The <a href="#book" data-go="book">booking form</a> asks for exactly that.</div></details>
         <details><summary>Can we get a bio, headshot and intro?<i aria-hidden="true"></i></summary><div class="ans">Yes, right here: <a href="#kit">copy the bio and intro, download the headshot</a>, or save the one-sheet as a PDF.</div></details>
       </div>
@@ -840,18 +842,18 @@ input[type="date"].inp{ color-scheme:dark; }
     <div class="book-head rv">
       <p class="eyebrow">Booking</p>
       <h2 class="h2" id="book-h" style="margin-top:16px">Check <em>availability</em></h2>
-      <p class="sub" style="margin-top:16px">Three quick steps. At the end, your email app opens with everything filled in, ready to send to our booking team.</p>
+      <p class="sub" style="margin-top:16px">Three quick steps. At the end, your email app opens with everything filled in, ready to send to Coach Mondoe&rsquo;s booking team.</p>
     </div>
 
     <div class="book-aside rv">
       <ol class="next" aria-label="What happens next">
         <li><b>You send the details</b><span>Date, place, audience and what you want them to leave with.</span></li>
-        <li><b>We reply by email</b><span id="replyLine">To confirm the date, the fit and the next step.</span></li>
-        <li><b>A short planning call</b><span>To shape the talk to your room.</span></li>
+        <li><b>His booking team replies</b><span id="replyLine">To confirm the date, the fit and the next step.</span></li>
+        <li><b>A short call with his booking team</b><span>To settle the details and what your room needs.</span></li>
       </ol>
       <div class="alt-call">
-        <a class="btn btn-glass" id="callBtn" href="#" target="_blank" rel="noopener">Rather talk first? Book a call</a>
-        <p>Or email <a class="addr tlink" id="mailAddr" href="#"></a></p>
+        <a class="btn btn-glass btn-wrap" id="callBtn" href="#" target="_blank" rel="noopener">Book a call with Coach Mondoe&rsquo;s booking team</a>
+        <p>Or email his booking team at <a class="addr tlink" id="mailAddr" href="#"></a></p>
       </div>
     </div>
 
@@ -985,7 +987,7 @@ input[type="date"].inp{ color-scheme:dark; }
         <div class="acts">
           <a class="btn btn-primary" id="reopen" href="#">Open the email again</a>
           <button type="button" class="btn btn-glass" id="copyInq">Copy my inquiry</button>
-          <a class="btn btn-glass" id="doneCall" href="#" target="_blank" rel="noopener">Book a call too</a>
+          <a class="btn btn-glass btn-wrap" id="doneCall" href="#" target="_blank" rel="noopener">Book a call with his booking team</a>
         </div>
       </div>
     </div>
@@ -1031,8 +1033,11 @@ input[type="date"].inp{ color-scheme:dark; }
    ═════════════════════════════════════════════════════════════════ */
 const BOOKING_EMAIL = 'support@inspiredlifeco.ai';
 // Paste the Calendly link here when it exists, e.g. 'https://calendly.com/…'.
+// It books a call with his booking team (not with Coach Mondoe himself).
 // Empty: every "book a call" button falls back to an email instead.
 const CALENDLY_URL = '';
+// Length of that Calendly call in minutes, shown on the button. Match the event.
+const CALL_MINUTES = 15;
 // Only fill this in if it's a promise we keep, e.g. 'two business days'.
 // Empty: the page makes no reply-time promise.
 const REPLY_TIME = '';
@@ -1317,9 +1322,15 @@ const BIO = {
       return u.toString();
     } catch (e) { return calendly; }
   }
+  const mins = Math.round(+CALL_MINUTES) > 0 ? Math.round(+CALL_MINUTES) + '-minute ' : '';
   function wireCall(a, prefill) {
     a.href = callHref(prefill);
-    if (!calendly) { a.removeAttribute('target'); a.textContent = a.id === 'doneCall' ? 'Email us instead' : 'Rather talk first? Email us'; }
+    if (calendly) {
+      a.textContent = a.id === 'doneCall' ? 'Book a ' + mins + 'call with his booking team' : 'Book a ' + mins + 'call with Coach Mondoe’s booking team';
+    } else {
+      a.removeAttribute('target');
+      a.textContent = a.id === 'doneCall' ? 'Email his booking team instead' : 'Rather talk first? Email his booking team';
+    }
   }
   wireCall($('#callBtn'));
   $('#callBtn').addEventListener('click', () => track('call_click', { calendly: !!calendly }));
@@ -1477,7 +1488,7 @@ const BIO = {
     h.push('<div class="sh-talk"><p class="sh-eb">' + esc(r.kicker) + '</p><h2>' + esc(r.title) + '</h2><p>' + esc(r.promise) + '</p><p class="sh-eb" style="margin-top:6pt">' + esc(isPod ? 'Questions to ask him' : r.listLabel) + '</p><ol>' + list.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ol></div>');
     h.push('<div class="sh-cols"><div><p class="sh-h">Formats</p><ul>' + ['Keynote (20–45 min)', 'Hands-on workshop', 'Men’s breakfast or retreat', 'Team talk or coaches’ clinic', 'Fireside or panel', 'Podcast or virtual'].map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul><p class="sh-h" style="margin-top:10pt">Watch him teach</p><p>youtube.com/@inspiredlifecompany</p></div><div><p class="sh-h">Bio</p><p>' + esc(BIO.long.split('\n\n').slice(1).join(' ')) + '</p></div></div>');
     h.push('<p class="sh-q">“' + esc(r.quote.text) + '”<span>Coach Mondoe Davis, from his YouTube breakdown “' + esc(FILMS[r.quote.film].title) + '”</span></p>');
-    h.push('<div class="sh-contact"><span>Book Coach Mondoe: <b>' + esc(email) + '</b></span><span>articulateleader.com/speaker</span></div>');
+    h.push('<div class="sh-contact"><span>Booking team: <b>' + esc(email) + '</b></span><span>articulateleader.com/speaker</span></div>');
     $('#sheet').innerHTML = h.join('');
   }
   let oldTitle = document.title;
