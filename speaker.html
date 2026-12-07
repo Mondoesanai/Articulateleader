@@ -477,6 +477,9 @@ input[type="date"].inp{ color-scheme:dark; }
 .done .ok svg{ width:24px; height:24px; stroke:#04120A; stroke-width:3; fill:none; }
 .done h3{ margin-top:var(--s3); font-family:var(--serif); font-weight:400; font-size:clamp(30px,3.6vw,40px); line-height:1.05; letter-spacing:-.02em; }
 .done p{ margin-top:10px; color:var(--tx-2); }
+.cal-embed{ margin-top:var(--s3); border-radius:18px; overflow:hidden; background:#fff; min-height:680px; box-shadow:0 30px 60px -30px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.08); }
+.cal-embed .calendly-inline-widget{ min-width:280px; height:680px; }
+@media (max-width:640px){ .cal-embed, .cal-embed .calendly-inline-widget{ min-height:760px; height:760px; } }
 .done .acts{ display:grid; gap:10px; margin-top:var(--s3); }
 @media (min-width:560px){ .done .acts{ display:flex; flex-wrap:wrap; } }
 @media (min-width:960px){
@@ -628,7 +631,7 @@ input[type="date"].inp{ color-scheme:dark; }
       <li><b>National champion</b><span>Delaware, 2003</span></li>
       <li><b>Father of 11</b><span>Married 20 years</span></li>
       <li><b>Author</b><span><i>God&rsquo;s Voice, Your Story</i></span></li>
-      <li><a href="https://www.instagram.com/dailydosesofdad/" target="_blank" rel="noopener"><b>45K+ followers</b><span>Daily Doses of Dad</span></a></li>
+      <li><a href="https://www.instagram.com/dailydosesofdad/" target="_blank" rel="noopener"><b>16M+ views</b><span>Daily Doses of Dad Reels</span></a></li>
     </ul>
   </div>
 </section>
@@ -757,7 +760,7 @@ input[type="date"].inp{ color-scheme:dark; }
         <li><h3>Keynote</h3><span class="m">20&ndash;45 min</span><p>One clear message for the whole room, with something to practice before people leave.</p></li>
         <li><h3>Workshop</h3><span class="m">Hands-on</span><p>Your people practice the pause and the one-minute point together, out loud.</p></li>
         <li><h3>Men&rsquo;s breakfast or retreat</h3><span class="m">Church</span><p>Straight talk on leading with your words at home, at work and in the church.</p></li>
-        <li><h3>Team talk or coaches&rsquo; clinic</h3><span class="m">Sports</span><p>Holding the standard without yelling, from a former NFL linebacker.</p></li>
+        <li><h3>Team talk or coaches&rsquo; clinic</h3><span class="m">Sports</span><p>Holding the standard without yelling, from a former New York Jets linebacker.</p></li>
         <li><h3>Fireside or panel</h3><span class="m">Conversation</span><p>A guided conversation with your host, with room for audience questions.</p></li>
         <li><h3>Podcast or virtual</h3><span class="m">Remote</span><p>Remote podcast recordings, plus virtual keynotes and workshops.</p></li>
       </ul>
@@ -842,14 +845,14 @@ input[type="date"].inp{ color-scheme:dark; }
     <div class="book-head rv">
       <p class="eyebrow">Booking</p>
       <h2 class="h2" id="book-h" style="margin-top:16px">Check <em>availability</em></h2>
-      <p class="sub" style="margin-top:16px">Three quick steps. At the end, your email app opens with everything filled in, ready to send to Coach Mondoe&rsquo;s booking team.</p>
+      <p class="sub" style="margin-top:16px" id="bookSub">Three quick steps, then pick a time for a short call with Coach Mondoe&rsquo;s booking team. Your answers come with it, so nobody asks twice.</p>
     </div>
 
     <div class="book-aside rv">
       <ol class="next" aria-label="What happens next">
-        <li><b>You send the details</b><span>Date, place, audience and what you want them to leave with.</span></li>
-        <li><b>His booking team replies</b><span id="replyLine">To confirm the date, the fit and the next step.</span></li>
-        <li><b>A short call with his booking team</b><span>To settle the details and what your room needs.</span></li>
+        <li><b>You tell us about your event</b><span>Date, place, audience and what you want them to leave with.</span></li>
+        <li><b>You pick a call time</b><span>A short video call with his booking team, on their calendar.</span></li>
+        <li><b>We confirm the fit</b><span id="replyLine">The date, the details and what your room needs.</span></li>
       </ol>
       <div class="alt-call">
         <a class="btn btn-glass btn-wrap" id="callBtn" href="#" target="_blank" rel="noopener">Book a call with Coach Mondoe&rsquo;s booking team</a>
@@ -975,20 +978,22 @@ input[type="date"].inp{ color-scheme:dark; }
             <label for="f-notes">What do you want people to leave with? <span class="opt">(optional)</span></label>
             <textarea class="inp" id="f-notes" name="notes" rows="4"></textarea>
           </div>
-          <div class="nav"><button type="button" class="back" data-back>&larr; Back</button><button type="submit" class="btn btn-primary">Send inquiry <span class="arr" aria-hidden="true">&rarr;</span></button></div>
-          <p class="fine">This opens your email app with your answers filled in. Nothing is sent until you press Send.</p>
+          <div class="nav"><button type="button" class="back" data-back>&larr; Back</button><button type="submit" class="btn btn-primary" id="submitBtn">Pick a call time <span class="arr" aria-hidden="true">&rarr;</span></button></div>
+          <p class="fine" id="submitFine">Next, you pick a time on his booking team&rsquo;s calendar. Your answers go with it.</p>
         </fieldset>
       </form>
 
       <div class="done" id="done" hidden>
         <div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
         <h3 tabindex="-1" id="doneH">Last step: press Send in your email app.</h3>
-        <p>Your inquiry is written and addressed to <b id="doneAddr"></b>. If your email app didn&rsquo;t open, copy it and paste it into any email.</p>
+        <p id="doneP">Your inquiry is written and addressed to <b id="doneAddr"></b>. If your email app didn&rsquo;t open, copy it and paste it into any email.</p>
+        <div class="cal-embed" id="calEmbed" hidden></div>
         <div class="acts">
           <a class="btn btn-primary" id="reopen" href="#">Open the email again</a>
           <button type="button" class="btn btn-glass" id="copyInq">Copy my inquiry</button>
           <a class="btn btn-glass btn-wrap" id="doneCall" href="#" target="_blank" rel="noopener">Book a call with his booking team</a>
         </div>
+        <p class="fine" id="doneMail" hidden>Prefer email? <a class="tlink" id="doneMailLink" href="#">Send your answers to <span id="doneMailAddr"></span></a> instead.</p>
       </div>
     </div>
   </div>
@@ -1035,7 +1040,7 @@ const BOOKING_EMAIL = 'support@inspiredlifeco.ai';
 // Paste the Calendly link here when it exists, e.g. 'https://calendly.com/…'.
 // It books a call with his booking team (not with Coach Mondoe himself).
 // Empty: every "book a call" button falls back to an email instead.
-const CALENDLY_URL = '';
+const CALENDLY_URL = 'https://calendly.com/articulateleader/booking';
 // Length of that Calendly call in minutes, shown on the button. Match the event.
 const CALL_MINUTES = 15;
 // Only fill this in if it's a promise we keep, e.g. 'two business days'.
@@ -1104,7 +1109,7 @@ const ROOMS = {
   sports: {
     chip: 'Sports team or coaches', noun: 'program', org: 'Team, school or club',
     kicker: 'For teams and coaching staffs', title: 'Hold the Standard Without Yelling',
-    promise: 'The Coach Carter lesson, taught by a former NFL linebacker.',
+    promise: 'The Coach Carter lesson, taught by a former New York Jets linebacker.',
     listLabel: 'Your coaches and athletes leave able to',
     items: [
       'Set the standard on day one, before anyone breaks it.',
@@ -1186,7 +1191,12 @@ const BIO = {
   /* ── room state ── */
   let room = 'conference';
   let roomChosen = false;
-  const fromUrl = (params.get('for') || '').toLowerCase();
+  // ?for= links from outreach emails; a few plain-English aliases so a hand-typed link still lands on the right room
+  const ALIAS = { company: 'corporate', companies: 'corporate', business: 'corporate', training: 'corporate', team: 'corporate', teams: 'corporate',
+    men: 'church', mens: 'church', faith: 'church', ministry: 'church', sport: 'sports', athletics: 'sports', coaches: 'sports',
+    event: 'conference', events: 'conference', show: 'podcast', interview: 'podcast' };
+  const forRaw = (params.get('for') || '').toLowerCase().replace(/[^a-z]/g, '');
+  const fromUrl = ROOMS[forRaw] ? forRaw : (ALIAS[forRaw] || '');
   if (ROOMS[fromUrl]) { room = fromUrl; roomChosen = true; }
 
   function renderPanel(animate) {
@@ -1460,17 +1470,63 @@ const BIO = {
     return mailBase + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lastBody.replace(/\n/g, '\r\n'));
   }
 
+  // Calendly: the answers ride along in the booking form's one question (a1), so the team sees them on the invite.
+  function calendlyAnswers() {
+    const keep = lastBody.split('\n').filter((l) => !/^(Name|Email): /.test(l) && !/^Speaking inquiry for/.test(l));
+    return keep.join('\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, 1500);
+  }
+  // %20, never '+': Calendly shows a '+' literally
+  function calendlyUrl() {
+    const q = { name: val('name'), email: val('email'), a1: calendlyAnswers(), utm_source: 'speaker_page' };
+    if (fromUrl) q.utm_campaign = fromUrl;
+    return calendly.split('?')[0] + '?' + Object.keys(q).map((k) => k + '=' + encodeURIComponent(q[k])).join('&');
+  }
+  let calLoaded = null;
+  function loadCalendly() {
+    if (calLoaded) return calLoaded;
+    calLoaded = new Promise((res, rej) => {
+      if (window.Calendly) return res();
+      const s = document.createElement('script'); s.src = 'https://assets.calendly.com/assets/external/widget.js'; s.async = true;
+      s.onload = () => res(); s.onerror = () => rej(new Error('calendly'));
+      document.head.appendChild(s);
+    });
+    return calLoaded;
+  }
+  window.addEventListener('message', (e) => {
+    if (e.origin !== 'https://calendly.com' || !e.data || typeof e.data.event !== 'string') return;
+    if (e.data.event === 'calendly.event_scheduled') {
+      $('#doneH').textContent = 'You’re booked. The invite is in your inbox.';
+      $('#doneP').textContent = 'His booking team has your answers and will be ready for the call. Thank you.';
+      track('call_booked', { type: typeKey() });
+    }
+  });
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!check(3)) { const bad = $('[aria-invalid="true"]', form); if (bad) bad.focus(); return; }
     const href = compose();
+    form.hidden = true; $('#done').hidden = false;
+    $('#progBar').style.setProperty('--p', 1);
+    track('inquiry_submit', { type: typeKey(), calendly: !!calendly });
+    if (calendly) {
+      const url = calendlyUrl();
+      $('#doneH').textContent = 'Last step: pick a time that works.';
+      $('#doneP').textContent = 'A ' + mins + 'video call with Coach Mondoe’s booking team. Your answers are already filled in.';
+      $('#reopen').hidden = true; $('#copyInq').hidden = true;
+      const dc = $('#doneCall'); dc.href = url; dc.textContent = 'Open the calendar in a new tab';
+      $('#doneMailAddr').textContent = email; $('#doneMailLink').href = href; $('#doneMail').hidden = false;
+      const box = $('#calEmbed'); box.hidden = false;
+      $('#done').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      $('#doneH').focus({ preventScroll: true });
+      loadCalendly().then(() => {
+        window.Calendly.initInlineWidget({ url: url + '&hide_gdpr_banner=1', parentElement: box });
+      }).catch(() => { box.hidden = true; dc.classList.remove('btn-glass'); dc.classList.add('btn-primary'); dc.textContent = 'Open the calendar'; });
+      return;
+    }
     $('#reopen').href = href;
     $('#doneAddr').textContent = email;
     wireCall($('#doneCall'), { name: val('name'), email: val('email') });
-    form.hidden = true; $('#done').hidden = false;
-    $('#progBar').style.setProperty('--p', 1);
     $('#doneH').focus({ preventScroll: true });
-    track('inquiry_submit', { type: typeKey() });
     window.location.href = href;
   });
   $('#copyInq').addEventListener('click', async () => {
@@ -1484,7 +1540,7 @@ const BIO = {
     const list = isPod ? r.questions.slice(0, 4) : r.items;
     const h = [];
     h.push('<div class="sh-top"><div><p class="sh-eb">Speaker one-sheet · ' + esc(r.chip) + '</p><h1 class="sh-name"><i>Coach </i>Mondoe Davis</h1><p class="sh-pos">Teaches leaders to stay calm and speak clearly when the pressure is on.</p></div><img class="sh-photo" src="images/spk-suit-960.jpg" alt=""></div>');
-    h.push('<div class="sh-creds"><div><b>New York Jets</b><span>Linebacker, 2005</span></div><div><b>National champion</b><span>Delaware, 2003</span></div><div><b>Father of 11</b><span>Married 20 years</span></div><div><b>Author</b><span>God’s Voice, Your Story</span></div><div><b>45K+ followers</b><span>Daily Doses of Dad</span></div></div>');
+    h.push('<div class="sh-creds"><div><b>New York Jets</b><span>Linebacker, 2005</span></div><div><b>National champion</b><span>Delaware, 2003</span></div><div><b>Father of 11</b><span>Married 20 years</span></div><div><b>Author</b><span>God’s Voice, Your Story</span></div><div><b>16M+ views</b><span>Daily Doses of Dad Reels</span></div></div>');
     h.push('<div class="sh-talk"><p class="sh-eb">' + esc(r.kicker) + '</p><h2>' + esc(r.title) + '</h2><p>' + esc(r.promise) + '</p><p class="sh-eb" style="margin-top:6pt">' + esc(isPod ? 'Questions to ask him' : r.listLabel) + '</p><ol>' + list.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ol></div>');
     h.push('<div class="sh-cols"><div><p class="sh-h">Formats</p><ul>' + ['Keynote (20–45 min)', 'Hands-on workshop', 'Men’s breakfast or retreat', 'Team talk or coaches’ clinic', 'Fireside or panel', 'Podcast or virtual'].map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul><p class="sh-h" style="margin-top:10pt">Watch him teach</p><p>youtube.com/@inspiredlifecompany</p></div><div><p class="sh-h">Bio</p><p>' + esc(BIO.long.split('\n\n').slice(1).join(' ')) + '</p></div></div>');
     h.push('<p class="sh-q">“' + esc(r.quote.text) + '”<span>Coach Mondoe Davis, from his YouTube breakdown “' + esc(FILMS[r.quote.film].title) + '”</span></p>');
